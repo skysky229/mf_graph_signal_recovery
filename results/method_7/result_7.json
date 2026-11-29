@@ -1,0 +1,27 @@
+{
+  "method": "7. Bayesian: GMRF prior + Student-t noise, MAP by EM",
+  "representative_mssv": "20260001",
+  "best_params": {
+    "sigma_kappa": 0.2,
+    "sigma": 0.281399931041959,
+    "dof": 2.0,
+    "lam_T": 0.12934948558171555,
+    "lam_prior": 0.8167454746827242
+  },
+  "synthetic_rmse_mean": 0.2516161560221093,
+  "synthetic_rmse_std": 0.1113533029627781,
+  "synthetic_rmse_blind_mean": 0.268603942987174,
+  "synthetic_rmse_blind_std": 0.03720067371814819,
+  "baseline_raw_y_rmse_mean": 0.2928018531676575,
+  "cv_score_real": 0.2949660746971716,
+  "cv_score_real_mean5": 0.32237672674088386,
+  "em_iterations_real": 48,
+  "suspect_nodes_weight_below_0.6": [
+    3,
+    5,
+    12,
+    20,
+    28,
+    29
+  ]
+}
