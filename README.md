@@ -66,7 +66,32 @@ Method 6's flags were tested with TV (notebook, Appendix C) and are **not** used
 makes both synthetic RMSE and real `cv_score` worse, and refilling them first lowers synthetic RMSE but worsens
 the real `cv_score` on most of the 100 public graphs.
 
-Not tracked by git (see `.gitignore`): `all_cases_figures/`, `logs/`, `.vscode/`, `*.code-workspace`.
+### Method 1 (Tikhonov / Laplacian regularization)
+
+Model: `min_x Σ_observed (x_i − y_i)² + λ xᵀLx`, solved in closed form via `(M + λL) x = M y` (Cholesky factorization).
+
+| file | what it is |
+|---|---|
+| `src/method_1/method_1.ipynb` | everything for method 1: vocabulary; 1. data; 2. the method (closed-form derivation, spectral view, checks, shared `y`/outlier plot); 3. λ selection & final `x_hat`; 4. result row; 5. write-up (Mục VI); appendices A-D (per-seed RMSE, 100 public graphs, interaction with method 6's flags, meeting notes) |
+| `src/method_1/method1_tikhonov.py` | the solver as a module (`solve_tikhonov`, `tikhonov_objective`, `tikhonov_spectral_response`, `neighbour_outlier_scores`) |
+| `src/method_1/test_method1_tikhonov.py` | tests: `pytest src/method_1` |
+| `results/method_1/xhat_1.npy` | final `x_hat` on the real data |
+| `results/method_1/result_1.json` | result row (parameters, synthetic RMSE, `cv_score`) |
+| `figures/method_1/fig1_y_outliers.png`, `fig1_lambda_selection.png`, `fig1_graph_y_vs_xhat.png` | figures for the report (including the shared raw-`y` / suspected-outlier plot) |
+
+Result row (placeholder MSSV `20260001`, re-run once the real list is fixed):
+
+| method | parameters | synthetic RMSE (seeds 0-19) | `cv_score` (real data) |
+|---|---|---|---|
+| 1. Tikhonov / Laplacian regularization | `lam = 0.501` | 0.3267 ± 0.0850 (blind: 0.2790 ± 0.0370) | 0.2747 (mean of 5 splits: 0.3663) |
+
+```python
+sys.path.append(str(ROOT / "src" / "method_1"))
+from method1_tikhonov import solve_tikhonov
+x_hat = solve_tikhonov(G, y, lam=0.501)
+```
+
+Not tracked by git (see `.gitignore`): `.venv/`, `.pytest_cache/`, `all_cases_figures/`, `logs/`, `.vscode/`, `*.code-workspace`.
 
 ## Setup
 

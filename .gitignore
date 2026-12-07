@@ -6,6 +6,8 @@
 # Python / Jupyter
 __pycache__/
 .ipynb_checkpoints/
+.pytest_cache/
+.venv/
 
 # Generated locally (re-create by running the notebooks / scripts)
 all_cases_figures/
