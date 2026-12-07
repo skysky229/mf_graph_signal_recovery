@@ -66,6 +66,31 @@ Method 6's flags were tested with TV (notebook, Appendix C) and are **not** used
 makes both synthetic RMSE and real `cv_score` worse, and refilling them first lowers synthetic RMSE but worsens
 the real `cv_score` on most of the 100 public graphs.
 
+### Method 2 (spectral filter with the Graph Fourier Transform)
+
+Keeps the low graph frequencies (eigenvectors of `L` with small eigenvalues) and removes the high ones, with one of
+two filters chosen by `cv_score`: band-limited (keep the `K` lowest frequencies) or heat kernel (`x = e^{−tL} y`).
+
+| file | what it is |
+|---|---|
+| `src/method_2/method_2.ipynb` | guided notebook: the method, checks, final `x_hat`, results, summary (runs in about 1 min) |
+| `src/method_2/method2_spectral.py` | the method as a module (`solve_spectral`), same code as the notebook |
+| `src/method_2/test_method2_spectral.py` | tests: `pip install pytest`, then `pytest src/method_2` |
+| `results/method_2/` | `xhat_2.npy` (final `x_hat`) and `result_2.json` (result row) |
+| `figures/method_2/` | spectrum of `y`, parameter selection, `y` vs `x_hat` on the graph |
+
+Result row (placeholder MSSV `20260001`; re-run the notebook once the real list is fixed):
+
+| method | parameters | synthetic RMSE (seeds 0-19) | `cv_score` (real data) |
+|---|---|---|---|
+| 2. Spectral filter (GFT) | heat kernel, `t = 0.562` | 0.3865 ± 0.1154 | 0.3131 |
+
+```python
+sys.path.append(str(ROOT / "src" / "method_2"))
+from method2_spectral import solve_spectral
+x_hat = solve_spectral(G, y, filter="heat", t=0.562)
+```
+
 Not tracked by git (see `.gitignore`): `all_cases_figures/`, `logs/`, `.vscode/`, `*.code-workspace`.
 
 ### Method 7 (Bayesian: GMRF prior + Student-t noise, MAP by EM)
